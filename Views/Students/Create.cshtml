@@ -1,0 +1,69 @@
+﻿@model StudentMVC.Models.Student
+
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="page-title mb-0">Add Student</h1>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        ← Back
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-7">
+        <div class="card">
+            <div class="card-body p-4">
+
+                <p class="text-muted mb-4">
+                    Fill in the student information below and click <strong>Save</strong>.
+                </p>
+
+                <form asp-action="Create" method="post" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 mb-3" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label fw-semibold"></label>
+                        <input asp-for="FullName" class="form-control" placeholder="e.g. Ahmad Ali" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="StudentNumber" class="form-label fw-semibold"></label>
+                        <input asp-for="StudentNumber" class="form-control" placeholder="e.g. 202400123" />
+                        <span asp-validation-for="StudentNumber" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <input asp-for="Email" class="form-control" placeholder="name@example.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Program" class="form-label fw-semibold"></label>
+                        <input asp-for="Program" class="form-control" placeholder="e.g. Computer Science" />
+                        <span asp-validation-for="Program" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            Save
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
