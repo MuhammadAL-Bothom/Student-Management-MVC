@@ -96,6 +96,7 @@ Press F5 or Ctrl + F5
 Open the browser at:
 
 https://localhost:xxxx
+
 🧠 What I Learned
 MVC architecture in ASP.NET Core
 
